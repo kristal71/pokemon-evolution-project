@@ -1,2 +1,57 @@
 # pokemon-evolution-project
-Pokemon evolution tree analysis. Final project for data processing course.
+Проект: Pokémon Evolution Tree (Вариант 4)
+Проект реализует полный pipeline обработки данных о покемонах и их эволюциях
+
+# Структура проекта:
+main.py # Главный файл, запуск всего pipeline
+db.py # Создание таблиц, загрузка CSV в SQLite
+sql_requests.py # SQL-запросы к базе
+analytics.py # Анализ данных через pandas
+algorithm.py # DFS для дерева эволюций
+graphs.py # Построение графиков
+папка data:
+	pokemons.csv # Данные о покемонах
+	evolutions.csv # Данные об эволюциях
+report # Папка с графиками (создаётся автоматически)
+requirements.txt # Зависимости
+
+# Установка и запуск
+1. Установить зависимости:
+pip install -r requirements.txt
+2. Запустить проект: 
+python main.py
+
+# Что делает программа:
+- Создаёт базу данных SQLite с двумя таблицами: pokemon и evolution
+- Загружает данные из CSV-файлов с обработкой ошибок (пропуски, дубликаты, неверные типы, некоректный путь к файлу)
+- Выполняет 12 SQL-запросов с разными конструкциями, которые в том числе используются в файлах algorithm.py, graphs.py   
+- Загружает данные в pandas и применяет фильтрацию, группировку, merge, обработку пропусков
+- Строит 3 графика: столбчатая диаграмма, subplots (2x2), scatter plot
+- Решает алгоритмическую задачу: построение дерева эволюций через DFS
+- Сохраняет графики в папку report/
+
+# После запуска в консоль выводятся:
+- Обработанные ошибки
+- Статистика из pandas
+- Результат сохранения графиков
+- Дерево эволюций для одного покемона
+
+# Промт для генерации датасетов:
+Сгенерируй два связанных CSV-файла на тему «Pokémon: дерево эволюций».
+
+Файл 1: pokemons.csv
+Поля: pokemon_id (int), name (str), type1 (str), type2 (str, может быть NULL), 
+      hp (int), attack (int), defense (int), generation (int)
+Количество записей: 80
+Ограничения: type2 может быть пустым, generation от 1 до 4
+
+Файл 2: evolutions.csv
+Поля: evolution_id (int), from_pokemon_id (int), to_pokemon_id (int), 
+      trigger (str), level_required (int, может быть NULL)
+Количество записей: 50
+Связь: from_pokemon_id и to_pokemon_id ссылаются на pokemon_id
+
+В данных должно быть:
+- 3-5 пропущенных значений в числовых полях
+- 1-2 дубликата
+- разнообразие типов покемонов
