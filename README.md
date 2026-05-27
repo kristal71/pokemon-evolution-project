@@ -3,17 +3,17 @@
 Проект реализует полный pipeline обработки данных о покемонах и их эволюциях
 
 # Структура проекта:
-main.py # Главный файл, запуск всего pipeline
-db.py # Создание таблиц, загрузка CSV в SQLite
-sql_requests.py # SQL-запросы к базе
-analytics.py # Анализ данных через pandas
-algorithm.py # DFS для дерева эволюций
-graphs.py # Построение графиков
-папка data:
-	pokemons.csv # Данные о покемонах
-	evolutions.csv # Данные об эволюциях
-report # Папка с графиками (создаётся автоматически)
-requirements.txt # Зависимости
+- main.py # Главный файл, запуск всего pipeline
+- db.py # Создание таблиц, загрузка CSV в SQLite
+- sql_requests.py # SQL-запросы к базе
+- analytics.py # Анализ данных через pandas
+- algorithm.py # DFS для дерева эволюций
+- graphs.py # Построение графиков
+- папка data:
+	- pokemons.csv # Данные о покемонах
+	- evolutions.csv # Данные об эволюциях
+- report # Папка с графиками (создаётся автоматически)
+- requirements.txt # Зависимости
 
 # Установка и запуск
 1. Установить зависимости:
